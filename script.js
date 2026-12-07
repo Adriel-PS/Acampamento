@@ -11,7 +11,7 @@ const pixKeyText = document.getElementById("pixKeyText");
 const copyPixBtn = document.getElementById("copyPixBtn");
 const newRegistrationBtn = document.getElementById("newRegistrationBtn");
 
-const PIX_KEY = "520.306.508-03";
+const PIX_KEY = "11961757233";
 
 const DEFAULT_BTN_TEXT = submitBtn.textContent.trim();
 
