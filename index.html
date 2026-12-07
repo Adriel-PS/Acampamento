@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscrição — Acampamento no Sítio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="header">
+        <span class="badge">Acampamento no Sítio</span>
+        <h1>Formulário de Inscrição</h1>
+        <p class="subtitle">Preencha seus dados abaixo para confirmar sua participação.</p>
+      </header>
+
+      <div id="errorAlert" class="alert alert-error" role="alert" hidden></div>
+
+      <form id="registrationForm" class="form" novalidate>
+        <div class="field">
+          <label for="nome">Nome Completo <span class="req">*</span></label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Ex: João Silva"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="numero">Número / WhatsApp <span class="req">*</span></label>
+          <input
+            type="tel"
+            id="numero"
+            name="numero"
+            placeholder="(11) 99999-9999"
+            inputmode="numeric"
+            autocomplete="tel"
+            maxlength="15"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="idade">Idade <span class="req">*</span></label>
+          <input
+            type="number"
+            id="idade"
+            name="idade"
+            placeholder="Ex: 20"
+            min="0"
+            max="120"
+            inputmode="numeric"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="formaPagamento">Forma de Pagamento <span class="req">*</span></label>
+          <select id="formaPagamento" name="formaPagamento" required>
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão">Cartão</option>
+            <option value="Pendente">Pendente</option>
+          </select>
+        </div>
+
+        <fieldset class="field fieldset">
+          <legend>Tem carro? <span class="req">*</span></legend>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="temCarro" value="Sim" required />
+              <span>Sim</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="temCarro" value="Não" required />
+              <span>Não</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submitBtn" class="btn-submit">
+          Confirmar Inscrição
+        </button>
+      </form>
+
+      <div id="successBox" class="success-box" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Inscrição confirmada!</h2>
+        <p id="successMessage">
+          Seus dados foram enviados com sucesso. Nos vemos no sítio!
+        </p>
+        <button type="button" id="newRegistrationBtn" class="btn-secondary">
+          Fazer outra inscrição
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
