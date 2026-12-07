@@ -6,7 +6,12 @@ const numeroInput = document.getElementById("numero");
 const errorAlert = document.getElementById("errorAlert");
 const successBox = document.getElementById("successBox");
 const successMessage = document.getElementById("successMessage");
+const pixBox = document.getElementById("pixBox");
+const pixKeyText = document.getElementById("pixKeyText");
+const copyPixBtn = document.getElementById("copyPixBtn");
 const newRegistrationBtn = document.getElementById("newRegistrationBtn");
+
+const PIX_KEY = "520.306.508-03";
 
 const DEFAULT_BTN_TEXT = submitBtn.textContent.trim();
 
@@ -99,6 +104,14 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     form.hidden = true;
     successMessage.textContent = `Inscrição de ${payload.nome} registrada com sucesso! Nos vemos no sítio.`;
+
+    if (payload.formaPagamento.startsWith("Pix")) {
+      pixKeyText.textContent = PIX_KEY;
+      pixBox.hidden = false;
+    } else {
+      pixBox.hidden = true;
+    }
+
     successBox.hidden = false;
   } catch (error) {
     showError(
@@ -110,8 +123,27 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+copyPixBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(PIX_KEY);
+  } catch {
+    const tempInput = document.createElement("textarea");
+    tempInput.value = PIX_KEY;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempInput);
+  }
+
+  copyPixBtn.textContent = "Chave Pix copiada!";
+  setTimeout(() => {
+    copyPixBtn.textContent = "Copiar chave Pix";
+  }, 2500);
+});
+
 newRegistrationBtn.addEventListener("click", () => {
   successBox.hidden = true;
+  pixBox.hidden = true;
   form.hidden = false;
   hideError();
 });
